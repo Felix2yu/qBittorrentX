@@ -34,7 +34,12 @@ let package = Package(
         .testTarget(
             name: "QBittorrentXUITests",
             dependencies: ["QBittorrentXUI"],
-            path: "Tests/QBittorrentXUITests"
+            path: "Tests/QBittorrentXUITests",
+            swiftSettings: [
+                // 被测的 UI 层整体是默认 MainActor 隔离；测试跟随同一隔离，
+                // 否则同步调用隐式 @MainActor 的 API 会被并发检查拒绝。
+                .defaultIsolation(MainActor.self)
+            ]
         )
     ]
 )
