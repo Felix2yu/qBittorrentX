@@ -16,7 +16,7 @@ concurrency:
 jobs:
   core:
     name: 核心包构建与测试
-    runs-on: macos-27
+    runs-on: xcode-27
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
@@ -36,7 +36,7 @@ jobs:
 
   app:
     name: App release 打包
-    runs-on: macos-27
+    runs-on: xcode-27
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
