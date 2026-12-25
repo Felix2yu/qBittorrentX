@@ -14,10 +14,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  core:
-    name: 核心包构建与测试
+  # 一次 xcode-27 runner 调用完成核心包测试与 App 打包。
+  # 核心包在仓库根目录构建，App 在 App/ 子目录构建，两者的 .build 相互独立。
+  build:
+    name: 构建、测试与打包
     runs-on: xcode-27
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
 
@@ -29,19 +31,15 @@ jobs:
       # 不用 make test：Makefile 里的 -load-plugin-library 是 CommandLineTools 的补丁路径，
       # Xcode 工具链自带 TestingMacros，直接 swift test 即可。
       - name: 构建核心包
+        timeout-minutes: 15
         run: swift build -Xswiftc -disable-sandbox
 
       - name: 运行测试
+        timeout-minutes: 15
         run: swift test -Xswiftc -disable-sandbox
 
-  app:
-    name: App release 打包
-    runs-on: xcode-27
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-
       - name: 构建 .app
+        timeout-minutes: 20
         working-directory: App
         run: ./build-app.sh
 
