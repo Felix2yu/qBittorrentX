@@ -5,7 +5,7 @@ SWIFT := swift
 SANDBOX := -Xswiftc -disable-sandbox
 TESTPLUGIN := -Xswiftc -load-plugin-library -Xswiftc /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib
 
-.PHONY: build test perf release-test run clean check-model
+.PHONY: help build dev test perf release-test run clean check-model lint lint-strict fmt
 
 build:
 	$(SWIFT) build $(SANDBOX)
@@ -30,6 +30,16 @@ release-test:
 
 run:
 	$(SWIFT) run $(SANDBOX) qbx
+
+dev: run
+
+lint: build
+
+lint-strict: lint
+	xcrun swift-format lint -r --strict Sources Tests App/Sources App/Tests
+
+fmt:
+	xcrun swift-format format -i -r Sources Tests App/Sources App/Tests
 
 clean:
 	$(SWIFT) package clean
